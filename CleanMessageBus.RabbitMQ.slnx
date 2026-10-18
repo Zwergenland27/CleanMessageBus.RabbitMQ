@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CleanMessageBus.RabbitMQ/CleanMessageBus.RabbitMQ.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CleanMessageBus.RabbitMQ.Tests/CleanMessageBus.RabbitMQ.Tests.csproj" />
+  </Folder>
+</Solution>
