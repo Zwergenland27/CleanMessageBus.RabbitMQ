@@ -126,10 +126,11 @@ public sealed class RabbitMqTransport : IBrokerTransport, IAsyncDisposable
                 return;
             }
 
+            // Stop all consumers first so no new messages are processed, then wait for in-flight messages.
+            // Every consumer is marked as stopping before IsStarted turns false.
+            var stopping = _consumers.Select(c => c.StopAsync(cancellationToken)).ToArray();
             _isStarted = false;
-
-            // Stop all consumers first so no new messages arrive, then wait for in-flight messages.
-            await Task.WhenAll(_consumers.Select(c => c.StopAsync(cancellationToken))).ConfigureAwait(false);
+            await Task.WhenAll(stopping).ConfigureAwait(false);
             foreach (var consumer in _consumers)
             {
                 await consumer.DisposeAsync().ConfigureAwait(false);
