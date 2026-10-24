@@ -11,4 +11,8 @@
       <PackageReference Include="Zwergenland.CleanMessageBus.Hosting" Version="1.0.0" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="CleanMessageBus.RabbitMQ.Tests" />
+    </ItemGroup>
+
 </Project>
